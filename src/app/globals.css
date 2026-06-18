@@ -3,51 +3,51 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Material Design 3 — Warm Amber palette.
+ * Material Design 3 — Cool Blue/Teal palette.
  * Tokens follow MD3 role naming so swapping the seed only touches this block.
  */
 :root {
-  --md-primary: #b85b0c;
+  --md-primary: #2f6df0;
   --md-on-primary: #ffffff;
-  --md-primary-container: #f4d3b3;
-  --md-on-primary-container: #8a4412;
+  --md-primary-container: #d7e2ff;
+  --md-on-primary-container: #00316d;
   --md-live: var(--md-primary-container);
 
-  --md-secondary: #735944;
+  --md-secondary: #1c6b60;
   --md-on-secondary: #ffffff;
-  --md-secondary-container: #e8d3b6;
-  --md-on-secondary-container: #8a4412;
+  --md-secondary-container: #b9efe3;
+  --md-on-secondary-container: #00504a;
 
-  /* Chip hover state layers. Light darkens on hover (mirrors dark's emphasis shift). */
-  --md-chip-hover: #dcc197;
-  --md-chip-outline-hover: #e4d1b4;
+  /* Chip hover state layers. Tonal chips deepen within their own green family (no hue jump). */
+  --md-chip-hover: #a3e6d6;
+  --md-chip-outline-hover: #d6e1ff;
 
-  --md-tertiary: #5b6236;
+  --md-tertiary: #1f6585;
   --md-on-tertiary: #ffffff;
-  --md-tertiary-container: #dfe7b0;
-  --md-on-tertiary-container: #181e00;
+  --md-tertiary-container: #c4e7f8;
+  --md-on-tertiary-container: #001e2e;
 
   --md-error: #ba1a1a;
   --md-on-error: #ffffff;
 
   --md-background: #ffffff;
-  --md-on-background: #000000;
+  --md-on-background: #0b1220;
 
   --md-surface: #ffffff;
-  --md-on-surface: #000000;
-  --md-surface-variant: #c0a890;
-  --md-on-surface-variant: #2a1e0e;
+  --md-on-surface: #0b1220;
+  --md-surface-variant: #aeb8cc;
+  --md-on-surface-variant: #1a2230;
 
-  --md-surface-container-lowest: #ece4d9;
-  --md-surface-container-low: #d9cab6;
-  --md-surface-container: #c4ac94;
-  --md-surface-container-high: #b69d83;
-  --md-surface-container-highest: #a88f74;
+  --md-surface-container-lowest: #e9eef7;
+  --md-surface-container-low: #d3deef;
+  --md-surface-container: #bccde6;
+  --md-surface-container-high: #a8bcde;
+  --md-surface-container-highest: #95acd4;
 
-  --md-outline: #80705c;
-  --md-outline-variant: #a78f6d;
+  --md-outline: #5f6b80;
+  --md-outline-variant: #93a1bd;
 
-  --md-shadow: 30 25 22;
+  --md-shadow: 22 28 40;
 
   --md-radius-sm: 0.5rem;
   --md-radius-md: 0.875rem;
@@ -61,45 +61,45 @@
 }
 
 .dark {
-  --md-primary: #ffb871;
-  --md-on-primary: #4a2800;
-  --md-primary-container: #6a3b00;
-  --md-on-primary-container: #ffddb5;
-  --md-live: #ffb871;
+  --md-primary: #a6c4ff;
+  --md-on-primary: #00306e;
+  --md-primary-container: #1d4382;
+  --md-on-primary-container: #d6e3ff;
+  --md-live: #5fe0c8;
 
-  --md-secondary: #e2c1a3;
-  --md-on-secondary: #402c1a;
-  --md-secondary-container: #59422e;
-  --md-on-secondary-container: #ffddb5;
+  --md-secondary: #8fd9cf;
+  --md-on-secondary: #003731;
+  --md-secondary-container: #0f4f47;
+  --md-on-secondary-container: #a9f2e6;
 
-  /* Dark keeps its existing hover targets (vivid amber / subtle dark fill). */
-  --md-chip-hover: #6a3b00;
-  --md-chip-outline-hover: #261d14;
+  /* Tonal chips lighten within their own teal family on hover (no hue jump). */
+  --md-chip-hover: #155e54;
+  --md-chip-outline-hover: #14202e;
 
-  --md-tertiary: #c4ca94;
-  --md-on-tertiary: #2d340c;
-  --md-tertiary-container: #434a20;
-  --md-on-tertiary-container: #dfe7b0;
+  --md-tertiary: #93cddf;
+  --md-on-tertiary: #00344a;
+  --md-tertiary-container: #134b63;
+  --md-on-tertiary-container: #c2e8f8;
 
   --md-error: #ffb4ab;
   --md-on-error: #690005;
 
-  --md-background: #19120b;
-  --md-on-background: #ede0d2;
+  --md-background: #0b1326;
+  --md-on-background: #dde6f5;
 
-  --md-surface: #19120b;
-  --md-on-surface: #ede0d2;
-  --md-surface-variant: #504538;
-  --md-on-surface-variant: #d4c3b3;
+  --md-surface: #0b1326;
+  --md-on-surface: #dde6f5;
+  --md-surface-variant: #424a5c;
+  --md-on-surface-variant: #c2cad9;
 
-  --md-surface-container-lowest: #120c06;
-  --md-surface-container-low: #211a14;
-  --md-surface-container: #261d14;
-  --md-surface-container-high: #31271e;
-  --md-surface-container-highest: #3d3228;
+  --md-surface-container-lowest: #070d1c;
+  --md-surface-container-low: #141c30;
+  --md-surface-container: #18213a;
+  --md-surface-container-high: #222c47;
+  --md-surface-container-highest: #2d3753;
 
-  --md-outline: #9c8d80;
-  --md-outline-variant: #504538;
+  --md-outline: #8b95a8;
+  --md-outline-variant: #424a5c;
 
   --md-shadow: 0 0 0;
 }

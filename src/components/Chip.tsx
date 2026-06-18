@@ -17,7 +17,7 @@ export function Chip({
   const styles: Record<ChipVariant, string> = {
     filled: "bg-primary text-on-primary",
     outlined:
-      "border border-outline-variant bg-transparent text-on-surface hover:bg-chip-outline-hover",
+      "border border-secondary bg-transparent text-on-surface hover:bg-chip-hover",
     tonal:
       "bg-secondary-container text-on-secondary-container hover:bg-chip-hover",
   };
