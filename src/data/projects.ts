@@ -72,14 +72,14 @@ export const projects: Project[] = [
     id: "it-request-form",
     title: "GoCloud ServiceDesk",
     kind: "Internal Tool",
-    year: "2026 - Present",
+    year: "2026",
     summary:
       "Onboarding, offboarding, and change-request management system. A web-based platform for IT user lifecycle workflows, featuring a state-driven UI and automated back-end integrations.",
     what_it_does:
       "Replaces disconnected, manual request flows with a single web-based interface for managing user onboarding, offboarding, and change requests across IT and operations. State-driven UI logic adapts the form based on request type, surfacing only the relevant fields. Back-end integrations automate downstream actions through a Spring Boot service, a PostgreSQL database, and Microsoft Graph API.\n\nBuilt to support both day-to-day operations and product validation milestones, including investor presentations at GoCloud.\n\nAcross 50+ client companies, it cuts each request from 15 to 40 minutes of manual user creation, licensing, and credential handoff down to seconds.",
     role: "UX/UI Designer & Front-End Developer",
     role_detail:
-      "DevOps: UX/UI Designer & Front-End Developer · GoCloud Inc.\n\nLed interface design and front-end implementation, translating complex IT and operations requirements into a cohesive, state-driven UI. Collaborated with a back-end developer and lead software engineer to wire the front-end into the back-end services and Microsoft 365 integration. Orchestrated the full multi-service stack with Docker Compose and iterated on the product using Claude Code.\n\nCurrently extending the system with AI-enhanced features to automate and scale lifecycle workflows.",
+      "DevOps: UX/UI Designer & Front-End Developer · GoCloud Inc.\n\nLed interface design and front-end implementation, translating complex IT and operations requirements into a cohesive, state-driven UI. Collaborated with a back-end developer and lead software engineer to wire the front-end into the back-end services and Microsoft 365 integration. Orchestrated the full multi-service stack with Docker Compose and iterated on the product using Claude Code.\n\nBegan extending the system with AI-enhanced features to automate and scale lifecycle workflows.",
     tools: [
       "Next.js",
       "React",
@@ -149,6 +149,8 @@ export const projects: Project[] = [
     kind: "Dark Fantasy RPG",
     year: "2026 - Present",
     status: "in_progress",
+    // Hidden for now; set to true (or remove) to show again.
+    published: false,
     summary:
       "A dark fantasy RPG built around consequence-driven gameplay, where player choices have lasting weight. Top-down, turn-based, and focused on risk, tension, and deliberate decision-making, built to feel immersive, challenging, and rewarding. Currently in development with a small team.",
     what_it_does:
@@ -184,6 +186,8 @@ export const projects: Project[] = [
     kind: "Story-Driven RPG",
     year: "2026 - Present",
     status: "in_progress",
+    // Hidden for now; set to true (or remove) to show again.
+    published: false,
     summary:
       "A story-driven turn-based RPG featuring top-down isometric exploration, a pixel-art overworld, and illustrated character portraits during dialogue. Focused on expressive combat, strong narrative pacing, and a cohesive visual identity. Currently in early development with a small team.",
     what_it_does:

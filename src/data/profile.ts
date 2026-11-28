@@ -57,7 +57,7 @@ export const profile: Profile = {
   location: "United States",
   about: [
     "UX/UI Designer and Front-End Developer with hands-on experience across API programming and integration, full-stack development, and research-driven product development, grounded in a Cognitive Science Specialization in Design and Interaction. Working at the intersection of human-centered design and technical implementation to turn user needs into intuitive, functional software.",
-    "Currently developing a web-based onboarding, offboarding, and change-request management system, integrating front-end interfaces with back-end services and database architecture to support automated user workflows. Skilled at translating complex requirements into clear, efficient user experiences with a focus on usability, scalability, and real-world application.",
+    "Most recently built a web-based onboarding, offboarding, and change-request management system at GoCloud, integrating front-end interfaces with back-end services and database architecture to support automated user workflows. Skilled at translating complex requirements into clear, efficient user experiences with a focus on usability, scalability, and real-world application.",
     "Strong front-end foundation in HTML, CSS, JavaScript, and TypeScript, working primarily in React, Next.js, and Tailwind. Comfortable across the development environment with Docker, npm, Git, and Claude Code, and experienced in integrating back-end systems, databases, and Microsoft Graph API. Design-led and research-driven approach: identifying what needs to change in an application, working out the right direction across styling, structure, and functionality, then implementing and iterating quickly with AI-assisted development. Also fluent in Adobe Creative Cloud and Microsoft Office, and currently going deeper into LLM-driven development to push workflow automation and system usability further.",
     "Seeking opportunities in UX/UI and front-end development or product-focused software roles, where I can build practical, interactive systems as part of a collaborative team.",
   ],
@@ -140,13 +140,13 @@ export const profile: Profile = {
       role: "DevOps: UX/UI Designer & Front-End Developer",
       org: "GoCloud Inc.",
       location: "Miami, FL · Remote",
-      timeframe: "February 2026 - Present",
+      timeframe: "February 2026 - June 2026",
       bullets: [
         "Built a web-based onboarding, offboarding, and change-request system with state-driven UI logic, improving usability and workflow efficiency while supporting product validation and investor presentations.",
-        "Supports provisioning across 50+ client companies, reducing each request from 15 to 40 minutes of manual user creation, licensing, and credential handoff down to seconds.",
+        "Supported provisioning across 50+ client companies, reducing each request from 15 to 40 minutes of manual user creation, licensing, and credential handoff down to seconds.",
         "Collaborated with a back-end developer and lead software engineer to integrate front-end components with a Spring Boot back-end, PostgreSQL database, and Microsoft Graph API for automated user management.",
         "Developed the front-end with Next.js, React, and TypeScript, orchestrated the full multi-service stack with Docker Compose, and used Claude Code to refine features and streamline development.",
-        "Currently developing AI-enhanced features to automate and scale onboarding and offboarding workflows.",
+        "Began developing AI-enhanced features to automate and scale onboarding and offboarding workflows.",
       ],
     },
     {
