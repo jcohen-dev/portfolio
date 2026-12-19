@@ -26,7 +26,7 @@ export function ProjectsTab() {
         title="Selected work"
         description={
           <>
-            A focused slice of recent work: interfaces and shipped tools.
+            A focused slice of recent work: interfaces, shipped tools, and games.
             <br />
             Click any card to read more.
           </>

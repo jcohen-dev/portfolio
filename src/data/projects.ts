@@ -69,6 +69,122 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
+    id: "skrunkle",
+    title: "Skrunkle",
+    kind: "Mobile Puzzle Game",
+    year: "2026",
+    status: "in_progress",
+    summary:
+      "A cozy, colorful mobile puzzle game for iOS and Android. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls in coins, scrap, and the occasional bomb. Built solo in Unity 6 and C#, with 1,000+ solver-verified levels.",
+    what_it_does:
+      "Every move is a small puzzle: after the cat steps, its magnet pulls the nearest metal object in each straight line toward it. Walls and crates block the pull, and an object shields whatever sits behind it. Collect every coin without pulling in a bomb. The rules are simple to learn, and every pull can be predicted from what is on screen, so difficulty comes from puzzle design rather than luck or timers.\n\nThe game ships about 1,000 levels in story chapters, each a stop on Skrunkle's journey from home. Around 30 handcrafted teaching levels introduce one idea at a time, followed by generated levels that ramp up and then hold a challenging plateau.\n\nAround the puzzle sits a complete mobile game: a main menu and chapter map, hints, undo and restart, a cosmetics shop, crash-safe saves, sound, haptics, and accessibility options. Ads are optional and only ever player-chosen.",
+    role: "Solo Developer & Designer",
+    role_detail:
+      "Solo Developer & Designer · Skrunkle\n\nDesigned the mechanic, levels, art direction, and UI, and built the whole game. All gameplay rules live in a pure C# library with no Unity dependency, covered by 695 automated tests that run from the command line, while presentation lives in a separate Unity assembly.\n\nWrote a breadth-first-search solver that proves every level solvable and drives the hint button, and a seeded level generator that rates difficulty from solver metrics and rejects rotated or mirrored duplicates. The art is authored as a code-drawn browser mockup and exported to sprites with headless Chromium, so it stays easy to restyle. Developed with a spec-driven, test-first, AI-assisted workflow in Claude Code.",
+    tools: [
+      "Unity 6",
+      "C#",
+      "URP 2D",
+      "uGUI",
+      "Input System",
+      "NUnit",
+      ".NET CLI",
+      "Objective-C",
+      "HTML/CSS",
+      "Node.js",
+      "Git",
+      "Claude Code",
+    ],
+    outcomes: [
+      "1,030 solver-verified levels across 20+ story chapters",
+      "695 automated tests on a pure C# rules engine",
+      "~17,000 lines of C# across 600+ commits",
+    ],
+    links: [],
+    image: "/images/skrunkle-thumb.png",
+    gallery: [
+      {
+        src: "/images/skrunkle-game.png",
+        alt: "Skrunkle gameplay screen: the cat on a tiled board with coins, bombs, a crate and walls, a coin tracker above and Undo, Restart and Hint buttons below",
+        title: "Playing a level.",
+        caption:
+          "Highlighted tiles show what the magnet can reach, and an arrow previews the next pull, so every move is predictable from what is on screen. The coin tracker fills as coins are collected.",
+      },
+      {
+        src: "/images/skrunkle-menu.png",
+        alt: "Skrunkle main menu with the logo, the cat mascot, the coin count and Level and Chapters buttons",
+        title: "Main menu.",
+        caption:
+          "One tap to the next level, with chapters, the shop, and settings close by. The cat's tail is a fur-colored U magnet.",
+      },
+      {
+        src: "/images/skrunkle-win-round.png",
+        alt: "Solved screen with the cheering cat, a coin reward, an optional Double coins button, a Continue button and Replay and Map buttons",
+        title: "Solving a level.",
+        caption:
+          "A celebratory win card with the first-solve coin reward, which the player can choose to double by watching an ad. Coins are spent in the shop on cosmetic skins, hats, and board themes.",
+      },
+    ],
+    placeholder: { text: "Skrunkle", hueA: 28, hueB: 180 },
+  },
+  {
+    id: "lab-cell-agent",
+    title: "Lab Cell Agent",
+    kind: "Robotics Simulation",
+    year: "2026",
+    summary:
+      "A simulated robotic lab workcell. A robot arm moves microplates between a plate hotel, liquid handler, incubator, and plate reader in PyBullet. Plain-language requests become plans that a safety validator checks before anything moves, and a live dashboard shows faults being detected and recovered.",
+    what_it_does:
+      "Type a request such as \"run plate P1 through dispense, incubate, and read\". A planner turns it into a structured, step-by-step plan, and a layered validator checks every step against the lab's rules: names, where each plate is, which station may do what, and parameter ranges. An unsafe plan is rejected before the robot moves, and the errors go back to the planner, which gets up to three attempts to fix it.\n\nOnce a plan is accepted, a Franka Panda arm carries real-size microplates between the four stations in a physics simulation. Faults can be injected on purpose (a dropped plate, a busy station, a misplaced plate, or an unsafe plan), and the cell detects each one and recovers or escalates. In 200 seeded scenarios every injected fault was detected, with 81.5% full success and zero false alarms.\n\nOne command starts a live dashboard that shows the plan being checked, the robot camera, the plates, and a timeline of every event. The cell, robot and camera are all simulated; nothing here controls real hardware.",
+    role: "Solo Developer",
+    role_detail:
+      "Solo Developer · Lab Cell Agent\n\nDesigned and built the whole system in Python: the PyBullet workcell, the plan validator and repair loop, the fault injector and recovery logic, and a seeded metrics harness. The default planner is offline and rule-based, and an opt-in Claude planner (tool use with structured output) sits behind the same validator; it has been tested on replayed responses, not yet against the live API.\n\nBuilt the dashboard in React and FastAPI, with server-sent events that replay after a reload, an MJPEG robot view, and localhost-only security guards. It follows the system light or dark theme and reflows down to a phone screen. Every claim in the README is mapped to a test, a metrics file, or a demo command.",
+    tools: [
+      "Python",
+      "PyBullet",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Server-Sent Events",
+      "pytest",
+      "uv",
+      "Claude API",
+      "GitHub Actions",
+      "Claude Code",
+    ],
+    outcomes: [
+      "100% of injected faults detected across 200 seeded scenarios",
+      "81.5% full success with 0 false alarms",
+      "Unsafe plans rejected before any motion, then repaired",
+    ],
+    links: [],
+    image: "/images/labcell-thumb.png",
+    gallery: [
+      {
+        src: "/images/labcell-light.png",
+        alt: "Lab Cell dashboard after a finished run: the request box, the simulated robot arm among four stations, and a plan whose first attempt was rejected for a slot conflict and whose second attempt passed",
+        title: "A rejected plan, corrected.",
+        caption:
+          "The first plan would have put plate P3 into a slot that already held P1, so the safety check rejected it before anything moved. The planner fixed the step and the second attempt passed every check.",
+      },
+      {
+        src: "/images/labcell-running.png",
+        alt: "Lab Cell dashboard mid-run: a Now card reading Moving plate P3 to the plate reader, the live robot view, and a timeline of motion events",
+        title: "Watching a run live.",
+        caption:
+          "A Now card says what the cell is doing in one sentence, the robot view streams from the simulated camera, and the timeline lists every event as it happens.",
+      },
+      {
+        src: "/images/labcell-dark.png",
+        alt: "The same Lab Cell dashboard in the dark theme",
+        title: "Dark theme.",
+        caption:
+          "The page follows the operating system's light or dark setting, with a toggle to override it.",
+      },
+    ],
+    placeholder: { text: "Lab Cell", hueA: 180, hueB: 220 },
+  },
+  {
     id: "it-request-form",
     title: "GoCloud ServiceDesk",
     kind: "Internal Tool",
@@ -104,7 +220,7 @@ export const projects: Project[] = [
     // TODO: add real links once you decide what to publish (case-study
     // writeup, demo video, internal wiki page, etc.).
     links: [],
-    image: "/images/gocloud-my-requests-thumb.png",
+    image: "/images/gocloud-servicedesk-thumb.png",
     gallery: [
       {
         src: "/images/gocloud-all-requests-before.png",
@@ -147,7 +263,7 @@ export const projects: Project[] = [
     id: "project-afg",
     title: "Project AFG",
     kind: "Dark Fantasy RPG",
-    year: "2026 - Present",
+    year: "2026",
     status: "in_progress",
     // Hidden for now; set to true (or remove) to show again.
     published: false,
@@ -184,7 +300,7 @@ export const projects: Project[] = [
     id: "untitled-rpg",
     title: "Untitled",
     kind: "Story-Driven RPG",
-    year: "2026 - Present",
+    year: "2026",
     status: "in_progress",
     // Hidden for now; set to true (or remove) to show again.
     published: false,
