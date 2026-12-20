@@ -49,7 +49,7 @@ export type Profile = {
 export const profile: Profile = {
   name: "Joshua Cohen",
   monogram: "JC",
-  headline: "Software Engineer · Full-Stack, UX-Focused",
+  headline: "Software Engineer · Full-Stack, UX/UI",
   subtitle:
     "Designing and building user-facing software end to end, from web apps and workflow automation to a robotics simulation and a mobile game.",
   availability: "Open to new opportunities",
@@ -64,7 +64,7 @@ export const profile: Profile = {
     "Seeking software engineering roles in full-stack, front-end, or UX engineering, where I can design and build practical, interactive systems as part of a collaborative team.",
   ],
   facts: [
-    { label: "Role", value: "Software Engineer · Full-Stack, UX-Focused" },
+    { label: "Role", value: "Software Engineer · Full-Stack, UX/UI" },
     { label: "Education", value: "University of California, San Diego" },
     { label: "Degree", value: "B.S. Cognitive Science" },
     { label: "Specialization", value: "Design & Interaction" },
