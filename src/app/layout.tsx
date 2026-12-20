@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Josh Cohen | Portfolio",
+  title: "Joshua Cohen | Portfolio",
   description:
-    "Josh Cohen, UX/UI Designer & Front-End Developer. Selected work, skills, and a way to get in touch.",
+    "Joshua Cohen, full-stack software engineer with a UX focus. Selected work, skills, and a way to get in touch.",
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
-# Josh Cohen — Portfolio
+# Joshua Cohen — Portfolio
 
 Source code for my personal portfolio, live at [jcohen-dev.github.io/Portfolio](https://jcohen-dev.github.io/Portfolio/).
 

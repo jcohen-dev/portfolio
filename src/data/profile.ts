@@ -47,7 +47,7 @@ export type Profile = {
  * Every field is wired into a UI component, no markup changes needed.
  */
 export const profile: Profile = {
-  name: "Josh Cohen",
+  name: "Joshua Cohen",
   monogram: "JC",
   headline: "Software Engineer · Full-Stack, UX-Focused",
   subtitle:
