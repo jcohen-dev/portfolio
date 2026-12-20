@@ -195,7 +195,7 @@ export const projects: Project[] = [
       "Replaces disconnected, manual request flows with a single web-based interface for managing user onboarding, offboarding, and change requests across IT and operations. State-driven UI logic adapts the form based on request type, surfacing only the relevant fields. Back-end integrations automate downstream actions through a Spring Boot service, a PostgreSQL database, and Microsoft Graph API.\n\nBuilt to support both day-to-day operations and product validation milestones, including investor presentations at GoCloud.\n\nAcross 50+ client companies, it cuts each request from 15 to 40 minutes of manual user creation, licensing, and credential handoff down to seconds.",
     role: "UX/UI Designer & Front-End Developer",
     role_detail:
-      "DevOps: UX/UI Designer & Front-End Developer · GoCloud Inc.\n\nLed interface design and front-end implementation, translating complex IT and operations requirements into a cohesive, state-driven UI. Collaborated with a back-end developer and lead software engineer to wire the front-end into the back-end services and Microsoft 365 integration. Practiced test-driven development, writing failing JUnit and Vitest tests before each feature, and iterated on the product in a spec-driven Claude Code workflow.\n\nBegan extending the system with AI-enhanced features to automate and scale lifecycle workflows.",
+      "DevOps: UX/UI Designer & Front-End Developer · GoCloud Inc.\n\nLed interface design and front-end development, translating complex IT and operations requirements into a cohesive, state-driven UI. Delivered full-stack features alongside the back-end and lead engineers across the Spring Boot API, PostgreSQL, and the Microsoft Graph service, including a per-user audit trail and an automated account-termination cascade. Drove a test-first workflow, writing failing JUnit and Vitest tests before each feature and validating AI-generated code against them in a spec-driven Claude Code workflow.\n\nBegan extending the system with AI-enhanced features to automate and scale lifecycle workflows.",
     tools: [
       "Next.js",
       "React",
@@ -212,11 +212,11 @@ export const projects: Project[] = [
       "Git",
       "Claude Code",
     ],
-    // Outcomes intentionally empty: better blank than fabricated. Add real
-    // metrics here when you can verify them, e.g.:
-    //   "Replaced three disconnected legacy request paths with one form"
-    //   "Used in live investor presentations and product validation"
-    outcomes: [],
+    outcomes: [
+      "Provisioning for 50+ client companies",
+      "Each request cut from 15 to 40 minutes to seconds",
+      "Used for product validation and investor demos",
+    ],
     // TODO: add real links once you decide what to publish (case-study
     // writeup, demo video, internal wiki page, etc.).
     links: [],
