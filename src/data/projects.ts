@@ -76,7 +76,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "live",
     summary:
-      "Live: jcohen-dev.github.io/skrunkle. A cozy, colorful puzzle game made in Unity 6.6 and C#, shipped to the browser with 1,030 levels across 23 chapters, all verified solvable, and 700 automated rules tests. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls metal objects in straight lines. Collect every coin and piece of scrap without pulling in a bomb. Status: live on web; iOS and Android in development.",
+      "Live: jcohen-dev.github.io/skrunkle. A cozy, colorful puzzle game I designed and shipped in Unity 6.6 and C# (17,000+ lines), with 1,030 levels across 23 chapters, every one proven solvable, and 700 automated rules tests. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls metal objects in straight lines. Collect every coin and piece of scrap without pulling in a bomb. Status: live on web; iOS and Android in development.",
     what_it_does:
       "Shipped a browser version that plays on phone and desktop: swipe or tap to move, or use WASD and the arrow keys. iOS and Android versions are in development.\n\nEvery move is a small puzzle: after the cat steps, its magnet pulls the nearest metal object in each straight line toward it. Walls and crates block the pull, and an object shields whatever sits behind it. Collect every coin without pulling in a bomb. The rules are simple to learn, and every pull can be predicted from what is on screen, so difficulty comes from puzzle design rather than luck or timers.\n\nThe game ships 1,030 levels in 23 story chapters, each a stop on Skrunkle's journey from home. Around 30 handcrafted teaching levels introduce one idea at a time, followed by generated levels that ramp up and then hold a challenging plateau.\n\nAround the puzzle sits a complete mobile game: a main menu and chapter map, hints, undo and restart, a cosmetics shop, crash-safe saves, sound, haptics, and accessibility options. Ads are optional and only ever player-chosen.\n\nThe source code is private; the public showcase repo holds the shipped build and the README.",
     role: "Solo Developer & Designer",
@@ -101,6 +101,7 @@ export const projects: Project[] = [
       "Shipped to the web, playable on phone and desktop",
       "1,030 levels across 23 story chapters, all verified solvable",
       "700 automated tests on a pure C# rules engine",
+      "17,000+ lines of C#, no third-party gameplay packages",
     ],
     links: [
       { kind: "demo", url: "https://jcohen-dev.github.io/skrunkle/", label: "Play in browser" },
@@ -138,7 +139,7 @@ export const projects: Project[] = [
     kind: "Robotics Simulation",
     year: "2026",
     summary:
-      "A simulated robotic lab workcell. A robot arm moves microplates between a plate hotel, liquid handler, incubator, and plate reader in PyBullet. Plain-language requests become plans that a safety validator checks before anything moves, and a live dashboard shows faults being detected and recovered.",
+      "A simulated robotic lab workcell that checks its own plans and recovers from faults. A robot arm moves microplates between a plate hotel, liquid handler, incubator, and plate reader in PyBullet. Plain-language requests become plans that a safety validator checks before anything moves, and a live dashboard shows faults being detected and recovered: 100% detected across 200 seeded scenarios.",
     what_it_does:
       "Type a request such as \"run plate P1 through dispense, incubate, and read\". A planner turns it into a structured, step-by-step plan, and a layered validator checks every step against the lab's rules: names, where each plate is, which station may do what, and parameter ranges. An unsafe plan is rejected before the robot moves, and the errors go back to the planner, which gets up to three attempts to fix it.\n\nOnce a plan is accepted, a Franka Panda arm carries real-size microplates between the four stations in a physics simulation. Faults can be injected on purpose (a dropped plate, a busy station, a misplaced plate, or an unsafe plan), and the cell detects each one and recovers or escalates. In 200 seeded scenarios every injected fault was detected, with 81.5% full success and zero false alarms.\n\nOne command starts a live dashboard that shows the plan being checked, the robot camera, the plates, and a timeline of every event. The cell, robot and camera are all simulated; nothing here controls real hardware.",
     role: "Solo Developer",
@@ -195,7 +196,7 @@ export const projects: Project[] = [
     kind: "Internal Tool",
     year: "2026",
     summary:
-      "Onboarding, offboarding, and change-request management system. A web-based platform for IT user lifecycle workflows, featuring a state-driven UI and automated back-end integrations.",
+      "Onboarding, offboarding, and change-request platform that cuts each provisioning request from 15 to 40 minutes down to seconds across 50+ client companies. I led its UX/UI design and front-end: a state-driven UI over automated back-end integrations.",
     what_it_does:
       "Replaces disconnected, manual request flows with a single web-based interface for managing user onboarding, offboarding, and change requests across IT and operations. State-driven UI logic adapts the form based on request type, surfacing only the relevant fields. Back-end integrations automate downstream actions through a Spring Boot service, a PostgreSQL database, and Microsoft Graph API.\n\nBuilt to support both day-to-day operations and product validation milestones, including investor presentations at GoCloud.\n\nAcross 50+ client companies, it cuts each request from 15 to 40 minutes of manual user creation, licensing, and credential handoff down to seconds.",
     role: "UX/UI Designer & Front-End Developer",
