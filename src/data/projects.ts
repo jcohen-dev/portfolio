@@ -44,9 +44,10 @@ export type Project = {
   /**
    * Lifecycle marker. When set to "in_progress", the card and modal hero
    * render an "IN PROGRESS" pill so visitors know the project is actively
-   * being built and screenshots haven't landed yet.
+   * being built and screenshots haven't landed yet. "live" renders a "LIVE"
+   * pill for a shipped project that visitors can use now.
    */
-  status?: "in_progress";
+  status?: "in_progress" | "live";
   /**
    * Optional overrides for the generated PlaceholderImage when no `image` is
    * supplied. `text` replaces the default initials; `hueA`/`hueB` (0-360)
@@ -73,17 +74,18 @@ export const projects: Project[] = [
     title: "Skrunkle",
     kind: "Mobile Puzzle Game",
     year: "2026",
-    status: "in_progress",
+    status: "live",
     summary:
-      "A cozy, colorful mobile puzzle game for iOS and Android. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls in coins, scrap, and the occasional bomb. Built solo in Unity 6 and C#, with 1,000+ solver-verified levels.",
+      "Live: jcohen-dev.github.io/skrunkle. A cozy, colorful puzzle game made in Unity 6.6 and C#, shipped to the browser with 1,030 levels across 23 chapters, all verified solvable, and 700 automated rules tests. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls metal objects in straight lines. Collect every coin and piece of scrap without pulling in a bomb. Status: live on web; iOS and Android in development.",
     what_it_does:
-      "Every move is a small puzzle: after the cat steps, its magnet pulls the nearest metal object in each straight line toward it. Walls and crates block the pull, and an object shields whatever sits behind it. Collect every coin without pulling in a bomb. The rules are simple to learn, and every pull can be predicted from what is on screen, so difficulty comes from puzzle design rather than luck or timers.\n\nThe game ships about 1,000 levels in story chapters, each a stop on Skrunkle's journey from home. Around 30 handcrafted teaching levels introduce one idea at a time, followed by generated levels that ramp up and then hold a challenging plateau.\n\nAround the puzzle sits a complete mobile game: a main menu and chapter map, hints, undo and restart, a cosmetics shop, crash-safe saves, sound, haptics, and accessibility options. Ads are optional and only ever player-chosen.",
+      "Shipped a browser version that plays on phone and desktop: swipe or tap to move, or use WASD and the arrow keys. iOS and Android versions are in development.\n\nEvery move is a small puzzle: after the cat steps, its magnet pulls the nearest metal object in each straight line toward it. Walls and crates block the pull, and an object shields whatever sits behind it. Collect every coin without pulling in a bomb. The rules are simple to learn, and every pull can be predicted from what is on screen, so difficulty comes from puzzle design rather than luck or timers.\n\nThe game ships 1,030 levels in 23 story chapters, each a stop on Skrunkle's journey from home. Around 30 handcrafted teaching levels introduce one idea at a time, followed by generated levels that ramp up and then hold a challenging plateau.\n\nAround the puzzle sits a complete mobile game: a main menu and chapter map, hints, undo and restart, a cosmetics shop, crash-safe saves, sound, haptics, and accessibility options. Ads are optional and only ever player-chosen.\n\nThe source code is private; the public showcase repo holds the shipped build and the README.",
     role: "Solo Developer & Designer",
     role_detail:
-      "Solo Developer & Designer · Skrunkle\n\nDesigned the mechanic, levels, art direction, and UI, and built the whole game. All gameplay rules live in a pure C# library with no Unity dependency, covered by 695 automated tests that run from the command line, while presentation lives in a separate Unity assembly.\n\nWrote a breadth-first-search solver that proves every level solvable and drives the hint button, and a seeded level generator that rates difficulty from solver metrics and rejects rotated or mirrored duplicates. The art is authored as a code-drawn browser mockup and exported to sprites with headless Chromium, so it stays easy to restyle. Developed with a spec-driven, test-first, AI-assisted workflow in Claude Code.",
+      "Solo Developer & Designer · Skrunkle\n\nDesigned the mechanic, levels, art direction, and UI, and playtested throughout. All gameplay rules live in a pure C# library with no Unity dependency, covered by 700 automated tests that run from the command line, while a separate Unity layer handles presentation for portrait touch play.\n\nWrote a breadth-first-search solver that proves every level solvable and drives the hint button, and a seeded level generator that rates difficulty from solver metrics and rejects rotated or mirrored duplicates. The art is authored as a code-drawn browser mockup and exported to sprites with headless Chromium, so it stays easy to restyle. Tweening and audio are hand-rolled and synthesized with no third-party packages, and saves are crash-safe through an atomic write and a backup copy. Shipped the WebGL build with keyboard controls and a custom web page, gated by automated privacy and size checks before publishing.\n\nBuilt with Claude Code as a pair programmer. I set the design direction, made the art and gameplay decisions, and playtested; the AI wrote much of the code under my direction.",
     tools: [
       "Unity 6",
       "C#",
+      "WebGL",
       "URP 2D",
       "uGUI",
       "Input System",
@@ -96,11 +98,14 @@ export const projects: Project[] = [
       "Claude Code",
     ],
     outcomes: [
-      "1,030 solver-verified levels across 20+ story chapters",
-      "695 automated tests on a pure C# rules engine",
-      "~17,000 lines of C# across 600+ commits",
+      "Shipped to the web, playable on phone and desktop",
+      "1,030 levels across 23 story chapters, all verified solvable",
+      "700 automated tests on a pure C# rules engine",
     ],
-    links: [],
+    links: [
+      { kind: "demo", url: "https://jcohen-dev.github.io/skrunkle/", label: "Play in browser" },
+      { kind: "github", url: "https://github.com/jcohen-dev/skrunkle", label: "Showcase repo" },
+    ],
     image: "/images/skrunkle-thumb.png",
     gallery: [
       {

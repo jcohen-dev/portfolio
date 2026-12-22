@@ -47,10 +47,10 @@ export function ProjectCard({
             className="rounded-none border-b border-outline-variant"
           />
         )}
-        {project.status === "in_progress" && (
+        {project.status && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface backdrop-blur">
             <span aria-hidden className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-live" />
-            In Progress
+            {project.status === "live" ? "Live" : "In Progress"}
           </span>
         )}
         <div className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-surface-container-highest/90 text-on-surface backdrop-blur transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
