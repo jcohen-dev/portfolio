@@ -227,7 +227,7 @@ export const profile: Profile = {
   ],
   contact: {
     email: "jcohendev@gmail.com",
-    linkedin: "https://linkedin.com/in/josh-cohen-dev",
+    linkedin: "https://linkedin.com/in/jcohen-dev",
     github: "https://github.com/jcohen-dev",
   },
 };

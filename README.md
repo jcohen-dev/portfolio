@@ -40,4 +40,4 @@ To produce a static build matching the deployed version: `STATIC_EXPORT=true npm
 ## Contact
 
 - **Email:** jcohendev@gmail.com
-- **LinkedIn:** [linkedin.com/in/josh-cohen-dev](https://linkedin.com/in/josh-cohen-dev)
+- **LinkedIn:** [linkedin.com/in/jcohen-dev](https://linkedin.com/in/jcohen-dev)
