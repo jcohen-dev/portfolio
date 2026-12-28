@@ -138,10 +138,11 @@ export const projects: Project[] = [
     title: "Lab Cell Agent",
     kind: "Robotics Simulation",
     year: "2026",
+    status: "live",
     summary:
       "A simulated robotic lab workcell that checks its own plans and recovers from faults. A robot arm moves microplates between a plate hotel, liquid handler, incubator, and plate reader in PyBullet. Plain-language requests become plans that a safety validator checks before anything moves, and a live dashboard shows faults being detected and recovered: 100% detected across 200 seeded scenarios.",
     what_it_does:
-      "Type a request such as \"run plate P1 through dispense, incubate, and read\". A planner turns it into a structured, step-by-step plan, and a layered validator checks every step against the lab's rules: names, where each plate is, which station may do what, and parameter ranges. An unsafe plan is rejected before the robot moves, and the errors go back to the planner, which gets up to three attempts to fix it.\n\nOnce a plan is accepted, a Franka Panda arm carries real-size microplates between the four stations in a physics simulation. Faults can be injected on purpose (a dropped plate, a busy station, a misplaced plate, or an unsafe plan), and the cell detects each one and recovers or escalates. In 200 seeded scenarios every injected fault was detected, with 81.5% full success and zero false alarms.\n\nOne command starts a live dashboard that shows the plan being checked, the robot camera, the plates, and a timeline of every event. The cell, robot and camera are all simulated; nothing here controls real hardware.",
+      "Type a request such as \"run plate P1 through dispense, incubate, and read\". A planner turns it into a structured, step-by-step plan, and a layered validator checks every step against the lab's rules: names, where each plate is, which station may do what, and parameter ranges. An unsafe plan is rejected before the robot moves, and the errors go back to the planner, which gets up to three attempts to fix it.\n\nOnce a plan is accepted, a Franka Panda arm carries real-size microplates between the four stations in a physics simulation. Faults can be injected on purpose (a dropped plate, a busy station, a misplaced plate, or an unsafe plan), and the cell detects each one and recovers or escalates. In 200 seeded scenarios every injected fault was detected, with 81.5% full success and zero false alarms.\n\nOne command starts a live dashboard that shows the plan being checked, the robot camera, the plates, and a timeline of every event. The cell, robot and camera are all simulated; nothing here controls real hardware.\n\nThere is also a version anyone can try in a browser, with nothing to install and no account. It runs the same Python planner, validator and recovery logic inside the page, and you can cause trouble while the robot is working. Its 3D view is an animation of the run rather than a physics simulation, and its planner follows written rules rather than live AI.",
     role: "Solo Developer",
     role_detail:
       "Solo Developer · Lab Cell Agent\n\nDesigned and built the whole system in Python: the PyBullet workcell, the plan validator and repair loop, the fault injector and recovery logic, and a seeded metrics harness. The default planner is offline and rule-based, and an opt-in Claude planner (tool use with structured output) sits behind the same validator; it has been tested on replayed responses, not yet against the live API.\n\nBuilt the dashboard in React and FastAPI, with server-sent events that replay after a reload, an MJPEG robot view, and localhost-only security guards. It follows the system light or dark theme and reflows down to a phone screen. Every claim in the README is mapped to a test, a metrics file, or a demo command.",
@@ -154,6 +155,8 @@ export const projects: Project[] = [
       "Server-Sent Events",
       "pytest",
       "uv",
+      "Three.js",
+      "Pyodide",
       "Claude API",
       "GitHub Actions",
       "Claude Code",
@@ -163,15 +166,32 @@ export const projects: Project[] = [
       "81.5% full success with 0 false alarms",
       "Unsafe plans rejected before any motion, then repaired",
     ],
-    links: [],
-    image: "/images/labcell-thumb.png",
+    links: [
+      { kind: "demo", url: "https://jcohen-dev.github.io/lab-cell/", label: "Try it in your browser" },
+      { kind: "github", url: "https://github.com/jcohen-dev/lab-cell", label: "Showcase repo" },
+    ],
+    image: "/images/labcell-web-thumb.png",
     gallery: [
+      {
+        src: "/images/labcell-web-safety.png",
+        alt: "The browser version: a white and teal robot arm among plate shelves, a liquid handler, an incubator and a plate reader, with a card reading Caught a mistake before the robot moved",
+        title: "Try it in your browser.",
+        caption:
+          "Type a request in everyday words and watch the arm carry it out. Here the plan put one plate where another already sat, so the safety check sent it back to be fixed.",
+      },
+      {
+        src: "/images/labcell-web-drop.png",
+        alt: "The browser version after a dropped plate: the plate lies on the bench and a card says the sensors noticed that it never arrived",
+        title: "Cause trouble.",
+        caption:
+          "Drop a plate, block a machine or swap two plates, even while the robot is working. The cell notices, and either recovers or stops safely and says why.",
+      },
       {
         src: "/images/labcell-light.png",
         alt: "Lab Cell dashboard after a finished run: the request box, the simulated robot arm among four stations, and a plan whose first attempt was rejected for a slot conflict and whose second attempt passed",
-        title: "A rejected plan, corrected.",
+        title: "The full dashboard.",
         caption:
-          "The first plan would have put plate P3 into a slot that already held P1, so the safety check rejected it before anything moved. The planner fixed the step and the second attempt passed every check.",
+          "The local version runs the PyBullet physics simulation. The first plan would have put plate P3 into a slot that already held P1, so the safety check rejected it before anything moved. The planner fixed the step and the second attempt passed every check.",
       },
       {
         src: "/images/labcell-running.png",
