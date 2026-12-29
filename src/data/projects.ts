@@ -36,6 +36,11 @@ export type Project = {
    */
   gallery?: ProjectGalleryItem[];
   /**
+   * "phones" keeps tall phone screens small, each beside its text. The default
+   * puts the text below. Both are two-column grids; with an odd number of pictures the first one is wide.
+   */
+  galleryLayout?: "phones";
+  /**
    * Whether this project is shown publicly on the site. Defaults to true if
    * omitted. Set to false to keep an entry in this file (so the content isn't
    * lost) without rendering its card.
@@ -108,6 +113,7 @@ export const projects: Project[] = [
       { kind: "github", url: "https://github.com/jcohen-dev/skrunkle", label: "Showcase repo" },
     ],
     image: "/images/skrunkle-thumb.png",
+    galleryLayout: "phones",
     gallery: [
       {
         src: "/images/skrunkle-game.png",
@@ -129,6 +135,13 @@ export const projects: Project[] = [
         title: "Solving a level.",
         caption:
           "A celebratory win card with the first-solve coin reward, which the player can choose to double by watching an ad. Coins are spent in the shop on cosmetic skins, hats, and board themes.",
+      },
+      {
+        src: "/images/skrunkle-shop.png",
+        alt: "Shop screen with the cat previewing the purple Galaxy skin above tabs for Skins, Hats and Boards and a grid of nine cat skins with coin prices",
+        title: "Cosmetics shop.",
+        caption:
+          "Nine skins, from Ginger to Galaxy, plus hats and board themes. Tapping one previews it on the cat before any coins are spent.",
       },
     ],
     placeholder: { text: "Skrunkle", hueA: 28, hueB: 180 },

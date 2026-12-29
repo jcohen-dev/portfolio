@@ -88,6 +88,17 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+export function ZoomIcon({ out, ...props }: IconProps & { out?: boolean }) {
+  return (
+    <svg {...base} aria-hidden {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <line x1="21" y1="21" x2="16" y2="16" />
+      <line x1="8" y1="11" x2="14" y2="11" />
+      {!out && <line x1="11" y1="8" x2="11" y2="14" />}
+    </svg>
+  );
+}
+
 export function ExpandIcon(props: IconProps) {
   return (
     <svg {...base} aria-hidden {...props}>
