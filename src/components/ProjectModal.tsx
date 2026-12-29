@@ -187,7 +187,7 @@ export function ProjectModal({
           {project.places && project.places.length > 0 && (
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
-                Places
+                Chapters
               </p>
               <PlaceWindows places={project.places} />
             </div>

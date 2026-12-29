@@ -222,7 +222,7 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="text-sm text-on-surface-variant">Drag sideways or use the arrows to travel through them all.</p>
         <div className="flex shrink-0 gap-2">
-          {([[-1, "Previous place", "M15 5l-7 7 7 7"], [1, "Next place", "M9 5l7 7-7 7"]] as const).map(([step, label, path]) => (
+          {([[-1, "Previous chapter", "M15 5l-7 7 7 7"], [1, "Next chapter", "M9 5l7 7-7 7"]] as const).map(([step, label, path]) => (
             <button
               key={label}
               type="button"
