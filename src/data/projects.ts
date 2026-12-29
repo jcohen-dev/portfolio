@@ -112,15 +112,15 @@ export const projects: Project[] = [
       { kind: "demo", url: "https://jcohen-dev.github.io/skrunkle/", label: "Play in browser" },
       { kind: "github", url: "https://github.com/jcohen-dev/skrunkle", label: "Showcase repo" },
     ],
-    image: "/images/skrunkle-thumb.png",
+    image: "/images/skrunkle-cover-places.png",
     galleryLayout: "phones",
     gallery: [
       {
-        src: "/images/skrunkle-game.png",
-        alt: "Skrunkle gameplay screen: the cat on a tiled board with coins, bombs, a crate and walls, a coin tracker above and Undo, Restart and Hint buttons below",
+        src: "/images/skrunkle-night-carnival.png",
+        alt: "Skrunkle gameplay screen at the Night Carnival: the cat on a lilac board with coins, bombs, crates and striped candy walls, a coin tracker above, and a Ferris wheel and fireworks behind the Undo, Restart, Hint and Assist buttons",
         title: "Playing a level.",
         caption:
-          "Highlighted tiles show what the magnet can reach, and an arrow previews the next pull, so every move is predictable from what is on screen. The coin tracker fills as coins are collected.",
+          "Every chapter is its own place, with its own floor, walls, background, and light. Here is the Night Carnival. Coins, crates, and bombs always look the same, so each new place is easy to read.",
       },
       {
         src: "/images/skrunkle-menu.png",
@@ -130,8 +130,8 @@ export const projects: Project[] = [
           "One tap to the next level, with chapters, the shop, and settings close by. The cat's tail is a fur-colored U magnet.",
       },
       {
-        src: "/images/skrunkle-win-round.png",
-        alt: "Solved screen with the cheering cat, a coin reward, an optional Double coins button, a Continue button and Replay and Map buttons",
+        src: "/images/skrunkle-win-cozy.png",
+        alt: "Solved screen over the Cozy Home level, with the cheering cat, a coin reward, an optional Double coins button, a Continue button and Replay and Map buttons",
         title: "Solving a level.",
         caption:
           "A celebratory win card with the first-solve coin reward, which the player can choose to double by watching an ad. Coins are spent in the shop on cosmetic skins, hats, and board themes.",
