@@ -48,7 +48,7 @@ export type Project = {
    * is one full-width picture per row with the text below.
    */
   galleryLayout?: "phones";
-  /** Optional row of tall art windows under the walkthrough, one open at a time. */
+  /** Optional looping strip of tall art windows (37:60 pictures) under the walkthrough, one open at a time. */
   places?: ProjectPlace[];
   /**
    * Whether this project is shown publicly on the site. Defaults to true if
@@ -155,14 +155,36 @@ export const projects: Project[] = [
       },
     ],
     places: [
-      { src: "/images/skrunkle-places/treehouse.webp", name: "Treehouse", note: "Chapter 4", focus: 50 },
-      { src: "/images/skrunkle-places/windmill-fields.webp", name: "Windmill Fields", note: "Chapter 10", focus: 97 },
-      { src: "/images/skrunkle-places/snowy-pines.webp", name: "Snowy Pines", note: "Chapter 15", focus: 96 },
-      { src: "/images/skrunkle-places/sunny-beach.webp", name: "Sunny Beach", note: "Chapter 19", focus: 3 },
-      { src: "/images/skrunkle-places/shipwreck-cove.webp", name: "Shipwreck Cove", note: "Chapter 21", focus: 40 },
-      { src: "/images/skrunkle-places/night-carnival.webp", name: "Night Carnival", note: "Chapter 23", focus: 93 },
-      { src: "/images/skrunkle-places/home-again-treehouse.webp", name: "Home Again", note: "Chapter 26, at sunset", focus: 50 },
-      { src: "/images/skrunkle-places/home-again-garden.webp", name: "Home Again", note: "Chapter 26, at night", focus: 50 },
+      { src: "/images/skrunkle-levels/01-home.webp", name: "Cozy Home", note: "Chapter 1 · Levels 1–20", focus: 3 },
+      { src: "/images/skrunkle-levels/02-attic.webp", name: "Dusty Attic", note: "Chapter 2 · Levels 21–40", focus: 100 },
+      { src: "/images/skrunkle-levels/03-garden.webp", name: "Sunny Garden", note: "Chapter 3 · Levels 41–60", focus: 3 },
+      { src: "/images/skrunkle-levels/04-treehouse.webp", name: "Treehouse", note: "Chapter 4 · Levels 61–80", focus: 50 },
+      { src: "/images/skrunkle-levels/05-garden-gate.webp", name: "Ivy Courtyard", note: "Chapter 5 · Levels 81–100", focus: 22 },
+      { src: "/images/skrunkle-levels/06-puddle-lane.webp", name: "Puddle Lane", note: "Chapter 6 · Levels 101–140", focus: 0 },
+      { src: "/images/skrunkle-levels/07-market-square.webp", name: "Market Square", note: "Chapter 7 · Levels 141–180", focus: 0 },
+      { src: "/images/skrunkle-levels/08-old-train-station.webp", name: "Old Train Station", note: "Chapter 8 · Levels 181–220", focus: 98 },
+      { src: "/images/skrunkle-levels/09-clickety-train.webp", name: "Clickety Train", note: "Chapter 9 · Levels 221–260", focus: 89 },
+      { src: "/images/skrunkle-levels/10-windmill-fields.webp", name: "Windmill Fields", note: "Chapter 10 · Levels 261–300", focus: 100 },
+      { src: "/images/skrunkle-levels/11-berry-woods.webp", name: "Berry Woods", note: "Chapter 11 · Levels 301–340", focus: 100 },
+      { src: "/images/skrunkle-levels/12-mushroom-forest.webp", name: "Mushroom Forest", note: "Chapter 12 · Levels 341–380", focus: 100 },
+      { src: "/images/skrunkle-levels/13-misty-lake.webp", name: "Misty Lake", note: "Chapter 13 · Levels 381–420", focus: 50 },
+      { src: "/images/skrunkle-levels/14-mountain-path.webp", name: "Mountain Path", note: "Chapter 14 · Levels 421–460", focus: 100 },
+      { src: "/images/skrunkle-levels/15-snowy-pines.webp", name: "Snowy Pines", note: "Chapter 15 · Levels 461–500", focus: 98 },
+      { src: "/images/skrunkle-levels/16-ice-cave.webp", name: "Ice Cave", note: "Chapter 16 · Levels 501–540", focus: 100 },
+      { src: "/images/skrunkle-levels/17-hot-springs-village.webp", name: "Hot Springs Village", note: "Chapter 17 · Levels 541–580", focus: 45 },
+      { src: "/images/skrunkle-levels/18-seaside-boardwalk.webp", name: "Seaside Boardwalk", note: "Chapter 18 · Levels 581–620", focus: 93 },
+      { src: "/images/skrunkle-levels/19-sunny-beach.webp", name: "Sunny Beach", note: "Chapter 19 · Levels 621–660", focus: 3 },
+      { src: "/images/skrunkle-levels/20-lighthouse.webp", name: "Lighthouse", note: "Chapter 20 · Levels 661–700", focus: 98 },
+      { src: "/images/skrunkle-levels/21-shipwreck-cove.webp", name: "Shipwreck Cove", note: "Chapter 21 · Levels 701–740", focus: 40 },
+      { src: "/images/skrunkle-levels/22-deep-blue-sea.webp", name: "Deep Blue Sea", note: "Chapter 22 · Levels 741–780", focus: 100 },
+      { src: "/images/skrunkle-levels/23-night-carnival.webp", name: "Night Carnival", note: "Chapter 23 · Levels 781–820", focus: 93 },
+      { src: "/images/skrunkle-levels/24-star-observatory.webp", name: "Star Observatory", note: "Chapter 24 · Levels 821–860", focus: 41 },
+      { src: "/images/skrunkle-levels/25-moonlit-rooftops.webp", name: "Moonlit Rooftops", note: "Chapter 25 · Levels 861–900", focus: 93 },
+      { src: "/images/skrunkle-levels/26-home-again-courtyard.webp", name: "Home Again", note: "Chapter 26 · Levels 901–920", focus: 22 },
+      { src: "/images/skrunkle-levels/27-home-again-treehouse.webp", name: "Home Again", note: "Chapter 26 · Levels 921–940", focus: 50 },
+      { src: "/images/skrunkle-levels/28-home-again-garden.webp", name: "Home Again", note: "Chapter 26 · Levels 941–960", focus: 50 },
+      { src: "/images/skrunkle-levels/29-home-again-attic.webp", name: "Home Again", note: "Chapter 26 · Levels 961–980", focus: 0 },
+      { src: "/images/skrunkle-levels/30-home-again-home.webp", name: "Home Again", note: "Chapter 26 · Levels 981–1000", focus: 50 },
     ],
     placeholder: { text: "Skrunkle", hueA: 28, hueB: 180 },
   },
