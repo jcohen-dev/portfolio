@@ -5,8 +5,10 @@ import { Footer } from "@/components/Footer";
 import { useTabRouting } from "@/components/Tabs";
 import { IntroductionTab } from "@/components/IntroductionTab";
 import { ProjectsTab } from "@/components/ProjectsTab";
+import { usePreloadProjectImages } from "@/lib/preload";
 
 export default function HomePage() {
+  usePreloadProjectImages();
   const { active, setTab } = useTabRouting();
 
   return (

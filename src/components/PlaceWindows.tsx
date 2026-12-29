@@ -204,6 +204,8 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
                 src={withBasePath(place.src)}
                 alt=""
                 draggable={false}
+                loading="lazy"
+                fetchPriority="low" // the walkthrough pictures above come first
                 style={{ objectPosition: `${place.focus ?? 50}% 100%` }}
                 className="h-full w-full object-cover"
               />

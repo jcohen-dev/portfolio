@@ -122,32 +122,32 @@ export const projects: Project[] = [
       { kind: "demo", url: "https://jcohen-dev.github.io/skrunkle/", label: "Play in browser" },
       { kind: "github", url: "https://github.com/jcohen-dev/skrunkle", label: "Showcase repo" },
     ],
-    image: "/images/skrunkle-cover-cozy.png",
+    image: "/images/skrunkle-cover-cozy.webp",
     galleryLayout: "phones",
     gallery: [
       {
-        src: "/images/skrunkle-cozy-home-level.png",
+        src: "/images/skrunkle-cozy-home-level.webp",
         alt: "Skrunkle gameplay screen: the cat on a tiled board with coins, bombs, a crate and walls, a coin tracker above and Undo, Restart, Hint and Assist buttons below",
         title: "Playing a level.",
         caption:
           "Highlighted tiles show what the magnet can reach, so every move is predictable from what is on screen. The coin tracker fills as coins are collected.",
       },
       {
-        src: "/images/skrunkle-menu-level-12.png",
+        src: "/images/skrunkle-menu-level-12.webp",
         alt: "Skrunkle main menu with the logo, the cat mascot, the coin count and Level and Chapters buttons",
         title: "Main menu.",
         caption:
           "One tap to the next level, with chapters, the shop, and settings close by. The cat's tail is a fur-colored U magnet.",
       },
       {
-        src: "/images/skrunkle-cozy-home-solved.png",
+        src: "/images/skrunkle-cozy-home-solved.webp",
         alt: "Solved screen with the cheering cat, a coin reward, an optional Double coins button, a Continue button and Replay and Map buttons",
         title: "Solving a level.",
         caption:
           "A celebratory win card with the first-solve coin reward, which the player can choose to double by watching an ad. Coins are spent in the shop on cosmetic skins, hats, and board themes.",
       },
       {
-        src: "/images/skrunkle-shop-rainbow.png",
+        src: "/images/skrunkle-shop-rainbow.webp",
         alt: "Shop screen on the Boards tab: the cat in the dark blue Midnight skin on a sample of the pastel Rainbow board, above a grid of board looks with coin prices and a Buy button",
         title: "Cosmetics shop.",
         caption:

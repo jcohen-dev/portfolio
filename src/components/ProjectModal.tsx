@@ -164,6 +164,7 @@ export function ProjectModal({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={withBasePath(shot.src)}
+                      fetchPriority="high"
                       alt={shot.alt ?? shot.caption}
                       className={phones ? "block w-full sm:w-[45%] sm:shrink-0 sm:self-start" : "block w-full"}
                     />
