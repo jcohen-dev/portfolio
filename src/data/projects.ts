@@ -170,7 +170,7 @@ export const projects: Project[] = [
       { kind: "demo", url: "https://jcohen-dev.github.io/lab-cell/", label: "Try it in your browser" },
       { kind: "github", url: "https://github.com/jcohen-dev/lab-cell", label: "Showcase repo" },
     ],
-    image: "/images/labcell-web-thumb.png",
+    image: "/images/labcell-web-cover.png",
     gallery: [
       {
         src: "/images/labcell-web-safety.png",
@@ -192,27 +192,6 @@ export const projects: Project[] = [
         title: "Get closer.",
         caption:
           "The close-up view glides to wherever the work is happening, in light or dark mode.",
-      },
-      {
-        src: "/images/labcell-light.png",
-        alt: "Lab Cell dashboard after a finished run: the request box, the simulated robot arm among four stations, and a plan whose first attempt was rejected for a slot conflict and whose second attempt passed",
-        title: "The full dashboard.",
-        caption:
-          "The local version runs the PyBullet physics simulation. The first plan would have put plate P3 into a slot that already held P1, so the safety check rejected it before anything moved. The planner fixed the step and the second attempt passed every check.",
-      },
-      {
-        src: "/images/labcell-running.png",
-        alt: "Lab Cell dashboard mid-run: a Now card reading Moving plate P3 to the plate reader, the live robot view, and a timeline of motion events",
-        title: "Watching a run live.",
-        caption:
-          "A Now card says what the cell is doing in one sentence, the robot view streams from the simulated camera, and the timeline lists every event as it happens.",
-      },
-      {
-        src: "/images/labcell-dark.png",
-        alt: "The same Lab Cell dashboard in the dark theme",
-        title: "Dark theme.",
-        caption:
-          "The page follows the operating system's light or dark setting, with a toggle to override it.",
       },
     ],
     placeholder: { text: "Lab Cell", hueA: 180, hueB: 220 },
