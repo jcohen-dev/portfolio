@@ -76,7 +76,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "live",
     summary:
-      "Live: jcohen-dev.github.io/skrunkle. A cozy, colorful puzzle game I designed and shipped in Unity 6.6 and C#, with 1,030 levels across 23 chapters, every one proven solvable, and 700 automated rules tests. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls metal objects in straight lines. Collect every coin and piece of scrap without pulling in a bomb. Status: live on web; iOS and Android in development.",
+      "A cozy, colorful puzzle game I designed and shipped in Unity 6.6 and C#, with 1,030 levels across 23 chapters, every one proven solvable, and 700 automated rules tests. A scrunkly cat with magnetic powers moves one tile at a time, and after every move its magnet pulls metal objects in straight lines. Collect every coin and piece of scrap without pulling in a bomb. Status: live on web; iOS and Android in development.",
     what_it_does:
       "Shipped a browser version that plays on phone and desktop: swipe or tap to move, or use WASD and the arrow keys. iOS and Android versions are in development.\n\nEvery move is a small puzzle: after the cat steps, its magnet pulls the nearest metal object in each straight line toward it. Walls and crates block the pull, and an object shields whatever sits behind it. Collect every coin without pulling in a bomb. The rules are simple to learn, and every pull can be predicted from what is on screen, so difficulty comes from puzzle design rather than luck or timers.\n\nThe game ships 1,030 levels in 23 story chapters, each a stop on Skrunkle's journey from home. Around 30 handcrafted teaching levels introduce one idea at a time, followed by generated levels that ramp up and then hold a challenging plateau.\n\nAround the puzzle sits a complete mobile game: a main menu and chapter map, hints, undo and restart, a cosmetics shop, crash-safe saves, sound, haptics, and accessibility options. Ads are optional and only ever player-chosen.\n\nThe source code is private; the public showcase repo holds the shipped build and the README.",
     role: "Solo Developer & Designer",
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     // TODO: add real links once you decide what to publish (case-study
     // writeup, demo video, internal wiki page, etc.).
     links: [],
-    image: "/images/gocloud-servicedesk-thumb.png",
+    image: "/images/gocloud-servicedesk-cover.png",
     gallery: [
       {
         src: "/images/gocloud-all-requests-before.png",
@@ -242,11 +242,11 @@ export const projects: Project[] = [
           "All requests across companies in one place, with filters for company, status, and type. Designed for approvers to quickly review, accept, or reject requests.",
       },
       {
-        src: "/images/gocloud-new-request.png",
-        alt: "New Request form on the General Information step with Microsoft 365 connected and a prior request alert for the selected employee",
+        src: "/images/gocloud-new-request-light.png",
+        alt: "New Request form in the light theme, on the General Information step with Microsoft 365 connected and a prior request alert for the selected employee",
         title: "Creating a new request.",
         caption:
-          "Selecting a request type shows only the fields relevant to that form, with required inputs varying by request. The Microsoft 365 connection is active, and existing requests for the employee are detected for autofill.",
+          "Selecting a request type shows only the fields relevant to that form, with required inputs varying by request. The Microsoft 365 connection is active, and existing requests for the employee are detected for autofill. The app has light and dark themes and follows the computer's setting.",
       },
       {
         src: "/images/gocloud-autofill.png",
@@ -256,8 +256,8 @@ export const projects: Project[] = [
           "User credentials, groups and lists, devices, and infrastructure details carry over from the most recent request, reducing repeated input and speeding up the process.",
       },
       {
-        src: "/images/gocloud-review-submit.png",
-        alt: "Review Your Request summary screen with a Draft saved confirmation toast and full request details listed for final review",
+        src: "/images/gocloud-review-submit-light.png",
+        alt: "Review Your Request summary screen in the light theme, with a Draft saved confirmation toast and full request details listed for final review",
         title: "Review before submission.",
         caption:
           "A full summary of the request, with progress saved as a draft to prevent data loss while completing the form. Once confirmed, the request can be submitted.",
