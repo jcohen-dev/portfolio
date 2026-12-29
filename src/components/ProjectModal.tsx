@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Project, ProjectGalleryItem } from "@/data/projects";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Chip } from "@/components/Chip";
+import { PlaceWindows } from "@/components/PlaceWindows";
 import { ShotViewer } from "@/components/ShotViewer";
 import { withBasePath } from "@/lib/asset";
 import {
@@ -179,6 +180,15 @@ export function ProjectModal({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {project.places && project.places.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                Places
+              </p>
+              <PlaceWindows places={project.places} />
             </div>
           )}
 

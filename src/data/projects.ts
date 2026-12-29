@@ -11,6 +11,14 @@ export type ProjectGalleryItem = {
   title?: string;
 };
 
+export type ProjectPlace = {
+  src: string;
+  name: string;
+  note: string;
+  /** Part of the picture that stays in view while its window is narrow: 0 is left, 100 is right. */
+  focus?: number;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -40,6 +48,8 @@ export type Project = {
    * is one full-width picture per row with the text below.
    */
   galleryLayout?: "phones";
+  /** Optional row of tall art windows under the walkthrough, one open at a time. */
+  places?: ProjectPlace[];
   /**
    * Whether this project is shown publicly on the site. Defaults to true if
    * omitted. Set to false to keep an entry in this file (so the content isn't
@@ -143,6 +153,16 @@ export const projects: Project[] = [
         caption:
           "Skins, hats, and board themes, each with a live preview before any coins are spent. Here the cat wears the Midnight skin while trying out the Rainbow board.",
       },
+    ],
+    places: [
+      { src: "/images/skrunkle-places/treehouse.webp", name: "Treehouse", note: "Chapter 4", focus: 50 },
+      { src: "/images/skrunkle-places/windmill-fields.webp", name: "Windmill Fields", note: "Chapter 10", focus: 97 },
+      { src: "/images/skrunkle-places/snowy-pines.webp", name: "Snowy Pines", note: "Chapter 15", focus: 96 },
+      { src: "/images/skrunkle-places/sunny-beach.webp", name: "Sunny Beach", note: "Chapter 19", focus: 3 },
+      { src: "/images/skrunkle-places/shipwreck-cove.webp", name: "Shipwreck Cove", note: "Chapter 21", focus: 40 },
+      { src: "/images/skrunkle-places/night-carnival.webp", name: "Night Carnival", note: "Chapter 23", focus: 93 },
+      { src: "/images/skrunkle-places/home-again-treehouse.webp", name: "Home Again", note: "Chapter 26, at sunset", focus: 50 },
+      { src: "/images/skrunkle-places/home-again-garden.webp", name: "Home Again", note: "Chapter 26, at night", focus: 50 },
     ],
     placeholder: { text: "Skrunkle", hueA: 28, hueB: 180 },
   },
