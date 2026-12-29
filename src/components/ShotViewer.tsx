@@ -1,0 +1,62 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import type { ProjectGalleryItem } from "@/data/projects";
+import { withBasePath } from "@/lib/asset";
+import { CloseIcon } from "@/components/Icon";
+
+/**
+ * One walkthrough picture, enlarged with its text below. A native modal <dialog>
+ * sits above the project pop-up, keeps keyboard focus inside, closes on Escape,
+ * and hands focus back to the picture that opened it.
+ */
+export function ShotViewer({ shot, onClose }: { shot: ProjectGalleryItem; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  // Layout effect: close() must run before the element is removed, or focus is not handed back.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={shot.title ?? shot.caption}
+      onCancel={onClose}
+      onClick={(e) => {
+        if (!(e.target as HTMLElement).closest("figure")) onClose();
+      }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+    >
+      <div className="flex min-h-full items-center justify-center px-4 pb-6 pt-16">
+        <div className="relative max-w-full motion-safe:animate-[modalIn_200ms_ease-out]">
+          <button
+            type="button"
+            autoFocus
+            onClick={onClose}
+            aria-label="Close enlarged picture"
+            className="absolute -top-12 right-0 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-surface-container-highest text-on-surface transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:bg-primary-container focus-visible:text-on-primary-container"
+          >
+            <CloseIcon />
+          </button>
+          <figure className="flex max-h-[calc(100dvh-5.5rem)] min-w-[min(calc(100vw-2rem),26rem)] flex-col overflow-y-auto rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container shadow-(--shadow-elev-3)">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={withBasePath(shot.src)}
+              alt={shot.alt ?? shot.caption}
+              className="mx-auto block h-auto max-h-[calc(100dvh-13rem)] min-h-40 w-auto max-w-full object-contain"
+            />
+            {/* w-0 + min-w-full: the text wraps to the picture's width instead of stretching the card.
+                shrink-0: a tall picture gives up height so the text stays on screen. */}
+            <figcaption className="w-0 min-w-full shrink-0 px-4 py-3 text-sm leading-relaxed text-on-surface-variant md:px-6 md:py-4 md:text-base">
+              {shot.title && <p className="mb-1 font-semibold text-on-surface">{shot.title}</p>}
+              <p>{shot.caption}</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+  );
+}

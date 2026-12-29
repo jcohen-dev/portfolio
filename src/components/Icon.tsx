@@ -88,6 +88,17 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+export function ExpandIcon(props: IconProps) {
+  return (
+    <svg {...base} aria-hidden {...props}>
+      <path d="M15 4h5v5" />
+      <path d="M9 20H4v-5" />
+      <line x1="20" y1="4" x2="14" y2="10" />
+      <line x1="4" y1="20" x2="10" y2="14" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon(props: IconProps) {
   return (
     <svg {...base} aria-hidden {...props}>

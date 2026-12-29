@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type { Project } from "@/data/projects";
+import { useEffect, useRef, useState } from "react";
+import type { Project, ProjectGalleryItem } from "@/data/projects";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Chip } from "@/components/Chip";
+import { ShotViewer } from "@/components/ShotViewer";
 import { withBasePath } from "@/lib/asset";
 import {
   CloseIcon,
+  ExpandIcon,
   ExternalLinkIcon,
   FigmaIcon,
   GithubIcon,
@@ -33,6 +35,7 @@ export function ProjectModal({
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const [enlarged, setEnlarged] = useState<ProjectGalleryItem | null>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -40,7 +43,8 @@ export function ProjectModal({
     previousFocus.current = (document.activeElement as HTMLElement) ?? null;
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // With a picture enlarged, Escape closes only that picture.
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) onClose();
     };
 
     document.body.style.overflow = "hidden";
@@ -146,19 +150,28 @@ export function ProjectModal({
                 {project.gallery.map((shot) => (
                   <li
                     key={shot.src}
-                    className="overflow-hidden rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container"
+                    className="group relative overflow-hidden rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container transition hover:border-primary/50 hover:shadow-(--shadow-elev-2)"
                   >
+                    <button
+                      type="button"
+                      onClick={() => setEnlarged(shot)}
+                      aria-label={`Enlarge picture: ${shot.title ?? shot.caption}`}
+                      className="absolute inset-0 z-10 cursor-zoom-in rounded-(--radius-md3-lg) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                    />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={withBasePath(shot.src)}
                       alt={shot.alt ?? shot.caption}
                       className="block w-full"
                     />
-                    <div className="px-4 py-3 text-sm leading-relaxed text-on-surface-variant md:px-5 md:py-4">
-                      {shot.title && (
-                        <p className="mb-1 font-semibold text-on-surface">{shot.title}</p>
-                      )}
-                      <p>{shot.caption}</p>
+                    <div className="flex gap-4 px-4 py-3 text-sm leading-relaxed text-on-surface-variant md:px-5 md:py-4">
+                      <div className="flex-1">
+                        {shot.title && (
+                          <p className="mb-1 font-semibold text-on-surface">{shot.title}</p>
+                        )}
+                        <p>{shot.caption}</p>
+                      </div>
+                      <ExpandIcon className="mt-0.5 h-5 w-5 shrink-0 transition-colors group-hover:text-primary" />
                     </div>
                   </li>
                 ))}
@@ -220,6 +233,8 @@ export function ProjectModal({
         </div>
         </div>
       </div>
+
+      {enlarged && <ShotViewer shot={enlarged} onClose={() => setEnlarged(null)} />}
 
       <style>{`@keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }`}</style>
     </div>
