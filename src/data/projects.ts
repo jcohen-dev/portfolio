@@ -232,39 +232,39 @@ export const projects: Project[] = [
     // TODO: add real links once you decide what to publish (case-study
     // writeup, demo video, internal wiki page, etc.).
     links: [],
-    image: "/images/gocloud-servicedesk-cover.png",
+    image: "/images/gocloud-servicedesk-cover-2.png",
     gallery: [
       {
-        src: "/images/gocloud-all-requests-before.png",
-        alt: "All Requests inbox before the change request is filed, showing status filter chips and two prior approved requests on file for this employee",
+        src: "/images/gocloud-all-requests-light.png",
+        alt: "All Requests inbox in the light theme, before the change request is filed, showing status filter chips and two prior approved requests on file for this employee",
         title: "Inbox view for all requests.",
         caption:
-          "All requests across companies in one place, with filters for company, status, and type. Designed for approvers to quickly review, accept, or reject requests.",
+          "All requests across companies in one place, with filters for company, status, and type. Designed for approvers to quickly review, accept, or reject requests. The app has light and dark themes and follows the computer's setting.",
       },
       {
-        src: "/images/gocloud-new-request-light.png",
-        alt: "New Request form in the light theme, on the General Information step with Microsoft 365 connected and a prior request alert for the selected employee",
+        src: "/images/gocloud-new-request-dark.png",
+        alt: "New Request form on the General Information step with Microsoft 365 connected and a prior request alert for the selected employee",
         title: "Creating a new request.",
         caption:
-          "Selecting a request type shows only the fields relevant to that form, with required inputs varying by request. The Microsoft 365 connection is active, and existing requests for the employee are detected for autofill. The app has light and dark themes and follows the computer's setting.",
+          "Selecting a request type shows only the fields relevant to that form, with required inputs varying by request. The Microsoft 365 connection is active, and existing requests for the employee are detected for autofill.",
       },
       {
-        src: "/images/gocloud-autofill.png",
+        src: "/images/gocloud-autofill-dark.png",
         alt: "Device and Infrastructure step with an Autofilled from prior termination request confirmation toast and prefilled phone, MAC, and laptop fields",
         title: "Autofill from previous requests.",
         caption:
           "User credentials, groups and lists, devices, and infrastructure details carry over from the most recent request, reducing repeated input and speeding up the process.",
       },
       {
-        src: "/images/gocloud-review-submit-light.png",
-        alt: "Review Your Request summary screen in the light theme, with a Draft saved confirmation toast and full request details listed for final review",
+        src: "/images/gocloud-review-submit-dark.png",
+        alt: "Review Your Request summary screen with a Draft saved confirmation toast and full request details listed for final review",
         title: "Review before submission.",
         caption:
           "A full summary of the request, with progress saved as a draft to prevent data loss while completing the form. Once confirmed, the request can be submitted.",
       },
       {
-        src: "/images/gocloud-my-requests.png",
-        alt: "My Requests list with a Request submitted successfully toast and the new Change Request showing Submitted status at the top of the table",
+        src: "/images/gocloud-my-requests-light.png",
+        alt: "My Requests list in the light theme, with a Request submitted successfully toast and the new Change Request showing Submitted status at the top of the table",
         title: "After submission.",
         caption:
           "The request appears in 'My Requests' for the submitting user with a submitted status badge, indicating it's ready for approval.",
