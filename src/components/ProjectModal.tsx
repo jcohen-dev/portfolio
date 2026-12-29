@@ -64,7 +64,6 @@ export function ProjectModal({
   if (!project) return null;
 
   const phones = project.galleryLayout === "phones";
-  const firstIsWide = (project.gallery?.length ?? 0) % 2 === 1;
 
   return (
     <div
@@ -149,11 +148,11 @@ export function ProjectModal({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
                 Walkthrough
               </p>
-              <ul className={`mt-3 grid ${phones ? "grid-cols-2 gap-3 sm:gap-4" : "gap-4 sm:grid-cols-2"}`}>
-                {project.gallery.map((shot, i) => (
+              <ul className={`mt-3 grid ${phones ? "grid-cols-2 gap-3 sm:gap-4" : "gap-6"}`}>
+                {project.gallery.map((shot) => (
                   <li
                     key={shot.src}
-                    className={`group relative overflow-hidden rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container transition hover:border-primary/50 hover:shadow-(--shadow-elev-2) ${firstIsWide && i === 0 ? "sm:col-span-2" : ""} ${phones ? "sm:flex" : ""}`}
+                    className={`group relative overflow-hidden rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container transition hover:border-primary/50 hover:shadow-(--shadow-elev-2) ${phones ? "sm:flex" : ""}`}
                   >
                     <button
                       type="button"
@@ -167,7 +166,7 @@ export function ProjectModal({
                       alt={shot.alt ?? shot.caption}
                       className={phones ? "block w-full sm:w-[45%] sm:shrink-0 sm:self-start" : "block w-full"}
                     />
-                    <div className={`flex gap-3 text-on-surface-variant sm:px-4 sm:py-3 sm:text-sm sm:leading-relaxed ${phones ? "px-3 py-2 text-xs" : "px-4 py-3 text-sm leading-relaxed"}`}>
+                    <div className={`flex gap-3 text-on-surface-variant ${phones ? "px-3 py-2 text-xs sm:px-4 sm:py-3 sm:text-sm sm:leading-relaxed" : "px-4 py-3 text-sm leading-relaxed md:px-5 md:py-4"}`}>
                       <div className="flex-1">
                         {shot.title && (
                           <p className="font-semibold text-on-surface sm:mb-1">{shot.title}</p>

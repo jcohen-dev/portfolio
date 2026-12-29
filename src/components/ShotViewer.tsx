@@ -78,52 +78,56 @@ export function ShotViewer({ shot, onClose }: { shot: ProjectGalleryItem; onClos
             <CloseIcon />
           </button>
           <figure
-            className={`flex max-h-[calc(100dvh-5.5rem)] min-w-[min(calc(100vw-2rem),26rem)] flex-col ${zoomed ? "overflow-hidden" : "overflow-x-hidden overflow-y-auto"} rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container shadow-(--shadow-elev-3)`}
+            className="flex max-h-[calc(100dvh-5.5rem)] min-w-[min(calc(100vw-2rem),26rem)] flex-col overflow-x-hidden overflow-y-auto rounded-(--radius-md3-lg) border border-outline-variant bg-surface-container shadow-(--shadow-elev-3)"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={withBasePath(shot.src)}
-              alt={shot.alt ?? shot.caption}
-              draggable={false}
-              style={{ transform: `scale(${scale})`, transformOrigin: `${origin.x}% ${origin.y}%` }}
-              onClick={(e) => {
-                if (dragged.current) return;
-                const box = e.currentTarget.getBoundingClientRect();
-                toggleZoom(
-                  ((e.clientX - box.left) / box.width) * 100,
-                  ((e.clientY - box.top) / box.height) * 100
-                );
-              }}
-              onPointerDown={(e) => {
-                if (!zoomed) return;
-                drag.current = { x: e.clientX, y: e.clientY };
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }}
-              onPointerMove={(e) => {
-                const from = drag.current;
-                if (!from) return;
-                const dx = e.clientX - from.x;
-                const dy = e.clientY - from.y;
-                if (!dragged.current && Math.hypot(dx, dy) < 6) return;
-                dragged.current = true;
-                drag.current = { x: e.clientX, y: e.clientY };
-                const img = e.currentTarget;
-                pan(
-                  (-dx / (img.offsetWidth * (scale - 1))) * 100,
-                  (-dy / (img.offsetHeight * (scale - 1))) * 100
-                );
-              }}
-              onPointerUp={() => {
-                drag.current = null;
-              }}
-              onPointerCancel={() => {
-                drag.current = null;
-              }}
-              className={`mx-auto block h-auto max-h-[calc(100dvh-13rem)] min-h-40 w-auto max-w-full select-none object-contain transition-transform duration-200 motion-reduce:transition-none ${zoomed ? "cursor-zoom-out touch-none active:cursor-grabbing" : "cursor-zoom-in"}`}
-            />
+            {/* The frame clips the zoomed picture, so the card never changes. will-change here and on the
+                text keeps both on their own layers; otherwise the browser redraws the text mid-zoom. */}
+            <div className="flex min-h-40 flex-col overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(shot.src)}
+                alt={shot.alt ?? shot.caption}
+                draggable={false}
+                style={{ transform: `scale(${scale})`, transformOrigin: `${origin.x}% ${origin.y}%` }}
+                onClick={(e) => {
+                  if (dragged.current) return;
+                  const box = e.currentTarget.getBoundingClientRect();
+                  toggleZoom(
+                    ((e.clientX - box.left) / box.width) * 100,
+                    ((e.clientY - box.top) / box.height) * 100
+                  );
+                }}
+                onPointerDown={(e) => {
+                  if (!zoomed) return;
+                  drag.current = { x: e.clientX, y: e.clientY };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  const from = drag.current;
+                  if (!from) return;
+                  const dx = e.clientX - from.x;
+                  const dy = e.clientY - from.y;
+                  if (!dragged.current && Math.hypot(dx, dy) < 6) return;
+                  dragged.current = true;
+                  drag.current = { x: e.clientX, y: e.clientY };
+                  const img = e.currentTarget;
+                  pan(
+                    (-dx / (img.offsetWidth * (scale - 1))) * 100,
+                    (-dy / (img.offsetHeight * (scale - 1))) * 100
+                  );
+                }}
+                onPointerUp={() => {
+                  drag.current = null;
+                }}
+                onPointerCancel={() => {
+                  drag.current = null;
+                }}
+                className={`mx-auto block h-auto max-h-[calc(100dvh-13rem)] min-h-40 w-auto max-w-full select-none object-contain transition-transform will-change-transform duration-200 motion-reduce:transition-none ${zoomed ? "cursor-zoom-out touch-none active:cursor-grabbing" : "cursor-zoom-in"}`}
+              />
+            </div>
             {/* w-0 + min-w-full: the text wraps to the picture's width instead of stretching the card.
                 shrink-0: a tall picture gives up height so the text stays on screen. */}
-            <figcaption className="relative z-10 flex w-0 min-w-full shrink-0 gap-3 bg-surface-container px-4 py-3 text-sm leading-relaxed text-on-surface-variant md:px-6 md:py-4 md:text-base">
+            <figcaption className="relative z-10 flex w-0 min-w-full shrink-0 gap-3 bg-surface-container px-4 py-3 text-sm leading-relaxed text-on-surface-variant will-change-transform md:px-6 md:py-4 md:text-base">
               <div className="flex-1">
                 {shot.title && <p className="mb-1 font-semibold text-on-surface">{shot.title}</p>}
                 <p>{shot.caption}</p>

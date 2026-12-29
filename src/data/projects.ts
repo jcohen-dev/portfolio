@@ -36,8 +36,8 @@ export type Project = {
    */
   gallery?: ProjectGalleryItem[];
   /**
-   * "phones" keeps tall phone screens small, each beside its text. The default
-   * puts the text below. Both are two-column grids; with an odd number of pictures the first one is wide.
+   * "phones" sets tall phone screens in a 2x2, each beside its text. The default
+   * is one full-width picture per row with the text below.
    */
   galleryLayout?: "phones";
   /**
@@ -137,11 +137,11 @@ export const projects: Project[] = [
           "A celebratory win card with the first-solve coin reward, which the player can choose to double by watching an ad. Coins are spent in the shop on cosmetic skins, hats, and board themes.",
       },
       {
-        src: "/images/skrunkle-shop.png",
-        alt: "Shop screen with the cat previewing the purple Galaxy skin above tabs for Skins, Hats and Boards and a grid of nine cat skins with coin prices",
+        src: "/images/skrunkle-shop-rainbow.png",
+        alt: "Shop screen on the Boards tab: the cat in the dark blue Midnight skin on a sample of the pastel Rainbow board, above a grid of board looks with coin prices and a Buy button",
         title: "Cosmetics shop.",
         caption:
-          "Nine skins, from Ginger to Galaxy, plus hats and board themes. Tapping one previews it on the cat before any coins are spent.",
+          "Skins, hats, and board themes, each with a live preview before any coins are spent. Here the cat wears the Midnight skin while trying out the Rainbow board.",
       },
     ],
     placeholder: { text: "Skrunkle", hueA: 28, hueB: 180 },
