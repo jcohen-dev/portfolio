@@ -14,6 +14,9 @@ const mod = (a: number, b: number) => ((a % b) + b) % b;
  * The strip is laid out by hand because a browser scroller cannot loop. `scroll` says how far along
  * the circle we are, and `weight` (0-1) how open each window is. Both glide to their goals, and the
  * weights always add up to 1, so the circle keeps its length while one window closes and another opens.
+ *
+ * For speed, every picture stays at its full size all the time. A narrow window is the same picture with
+ * its sides clipped off, so a frame only moves and clips; it never lays out or resizes 30 pictures.
  */
 export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
   const n = places.length;
@@ -23,12 +26,17 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
   const drag = useRef<{ x: number; scroll: number; trail: [number, number][] } | null>(null);
   const dragged = useRef(false);
 
+  const measured = useRef<{ view: number; wide: number; narrow: number; loop: number; edge: number; round: number } | null>(null);
+
+  /** The sizes, measured once and again when the strip changes size: reading them every frame is slow. */
   const size = useCallback(() => {
+    if (measured.current) return measured.current;
     const el = strip.current!;
     const wide = (el.clientHeight * 37) / 60; // the pictures are 37:60, so an open window shows all of it
     const narrow = el.clientWidth < 480 ? 36 : 58;
     const loop = (n - 1) * (narrow + GAP) + wide + GAP;
-    return { view: el.clientWidth, wide, narrow, loop, edge: (loop - el.clientWidth) / 2 };
+    const round = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+    return (measured.current = { view: el.clientWidth, wide, narrow, loop, edge: (loop - el.clientWidth) / 2, round });
   }, [n]);
 
   /** Left edge of window i once everything has settled at `scroll`, with window `o` open. */
@@ -46,11 +54,13 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
     Array.from(strip.current!.children).forEach((child, i) => {
       const width = s.narrow + (s.wide - s.narrow) * sim.current.weight[i];
       const li = child as HTMLElement;
-      li.style.width = `${width}px`;
-      li.style.transform = `translateX(${mod(x + s.edge, s.loop) - s.edge}px)`;
+      const at = mod(x + s.edge, s.loop) - s.edge;
+      const left = ((s.wide - width) * (places[i].focus ?? 50)) / 100; // how much is clipped off on the left
+      li.style.transform = `translate3d(${at - left}px, 0, 0)`;
+      li.style.clipPath = `inset(0 ${s.wide - width - left}px 0 ${left}px round ${s.round}px)`;
       x += width + GAP;
     });
-  }, [size]);
+  }, [places, size]);
 
   const glide = useCallback(() => {
     const m = sim.current;
@@ -110,7 +120,9 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
     const el = strip.current!;
     const m = sim.current;
     const resize = new ResizeObserver(() => {
+      measured.current = null;
       const s = size();
+      for (const li of el.children) (li as HTMLElement).style.width = `${s.wide}px`;
       m.goal += settled(m.open, m.open, m.goal) - (s.view - s.wide) / 2;
       m.scroll = m.goal;
       draw();
@@ -205,8 +217,8 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
                 alt=""
                 draggable={false}
                 loading="lazy"
+                decoding="async"
                 fetchPriority="low" // the walkthrough pictures above come first
-                style={{ objectPosition: `${place.focus ?? 50}% 100%` }}
                 className="h-full w-full object-cover"
               />
               <span

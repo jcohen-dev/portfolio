@@ -77,7 +77,8 @@ export function ProjectModal({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-black/55 backdrop-blur-sm"
+        // No blur here: the browser would blur the whole page again on every frame that moves in the card.
+        className="absolute inset-0 cursor-default bg-black/65"
       />
 
       <div
