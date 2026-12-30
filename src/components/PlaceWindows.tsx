@@ -17,7 +17,7 @@ const mod = (a: number, b: number) => ((a % b) + b) % b;
  */
 export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
   const n = places.length;
-  const [open, setOpen] = useState(() => Math.floor(n * 0.6));
+  const [open, setOpen] = useState(() => Math.max(0, places.findIndex((place) => place.opensFirst)));
   const strip = useRef<HTMLUListElement>(null);
   const sim = useRef({ open, scroll: 0, goal: 0, weight: places.map((_, i) => +(i === open)), frame: 0, last: 0 });
   const drag = useRef<{ x: number; scroll: number; trail: [number, number][] } | null>(null);

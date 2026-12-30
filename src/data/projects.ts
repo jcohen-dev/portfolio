@@ -17,6 +17,8 @@ export type ProjectPlace = {
   note: string;
   /** Part of the picture that stays in view while its window is narrow: 0 is left, 100 is right. */
   focus?: number;
+  /** The window that is open when the card opens. Without one, it is the first. */
+  opensFirst?: boolean;
 };
 
 export type Project = {
@@ -175,7 +177,7 @@ export const projects: Project[] = [
       { src: "/images/skrunkle-levels/18-seaside-boardwalk.webp", name: "Seaside Boardwalk", note: "Chapter 18 · Levels 581–620", focus: 93 },
       { src: "/images/skrunkle-levels/19-sunny-beach.webp", name: "Sunny Beach", note: "Chapter 19 · Levels 621–660", focus: 3 },
       { src: "/images/skrunkle-levels/20-lighthouse.webp", name: "Lighthouse", note: "Chapter 20 · Levels 661–700", focus: 98 },
-      { src: "/images/skrunkle-levels/21-shipwreck-cove.webp", name: "Shipwreck Cove", note: "Chapter 21 · Levels 701–740", focus: 40 },
+      { src: "/images/skrunkle-levels/21-shipwreck-cove.webp", name: "Shipwreck Cove", note: "Chapter 21 · Levels 701–740", focus: 40, opensFirst: true },
       { src: "/images/skrunkle-levels/22-deep-blue-sea.webp", name: "Deep Blue Sea", note: "Chapter 22 · Levels 741–780", focus: 100 },
       { src: "/images/skrunkle-levels/23-night-carnival.webp", name: "Night Carnival", note: "Chapter 23 · Levels 781–820", focus: 93 },
       { src: "/images/skrunkle-levels/24-star-observatory.webp", name: "Star Observatory", note: "Chapter 24 · Levels 821–860", focus: 41 },
