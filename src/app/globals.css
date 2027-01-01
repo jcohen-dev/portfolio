@@ -182,6 +182,11 @@ html.theme-transition * {
   border-radius: var(--md-radius-sm);
 }
 
+/*
+ * Speed: no backdrop-blur and no endless animation on this site. Anything that keeps moving makes the browser
+ * blur and redraw the page behind it on every frame, even when nobody touches the page.
+ */
+
 /* Subtle scrollbar (chromium) */
 ::-webkit-scrollbar {
   width: 10px;

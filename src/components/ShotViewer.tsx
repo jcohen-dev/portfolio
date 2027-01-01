@@ -64,7 +64,7 @@ export function ShotViewer({ shot, onClose }: { shot: ProjectGalleryItem; onClos
         if (dragged.current) return;
         if (!(e.target as HTMLElement).closest("figure")) onClose();
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent backdrop:bg-black/75"
     >
       <div className="flex min-h-full items-center justify-center px-4 pb-6 pt-16">
         <div className="relative max-w-full motion-safe:animate-[modalIn_200ms_ease-out]">

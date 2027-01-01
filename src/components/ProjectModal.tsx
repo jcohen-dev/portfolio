@@ -112,8 +112,8 @@ export function ProjectModal({
             />
           )}
           {project.status && (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface backdrop-blur">
-              <span aria-hidden className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-live" />
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
+              <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-live" />
               {project.status === "live" ? "Live" : "In Progress"}
             </span>
           )}
@@ -122,7 +122,7 @@ export function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-surface-container-highest/95 text-on-surface backdrop-blur transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:bg-primary-container focus-visible:text-on-primary-container"
+            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-surface-container-highest/95 text-on-surface transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:bg-primary-container focus-visible:text-on-primary-container"
           >
             <CloseIcon />
           </button>

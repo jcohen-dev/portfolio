@@ -209,7 +209,7 @@ export function PlaceWindows({ places }: { places: ProjectPlace[] }) {
               onClick={() => {
                 if (!dragged.current) show(i, true);
               }}
-              className="relative block h-full w-full cursor-[inherit] overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:rounded-2xl"
+              className="relative block h-full w-full cursor-[inherit] rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:rounded-2xl"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
